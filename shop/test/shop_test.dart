@@ -22,10 +22,12 @@ void main() {
     });
 
     test('#3. getDiscountRate should return correct rates', () {
-      expect(getDiscountRate(0), AppConstants.noDiscountRate);
-      expect(getDiscountRate(2), AppConstants.discountTier2Rate);
-      expect(getDiscountRate(4), AppConstants.discountTier4Rate);
-      expect(getDiscountRate(10), AppConstants.discountTier4Rate);
+      expect(getDiscountRate(0, 100), AppConstants.noDiscountRate);
+      expect(getDiscountRate(2, 800), AppConstants.discountTier2Rate);
+      expect(getDiscountRate(4, 700), AppConstants.discountTier4Rate);
+      expect(getDiscountRate(10, 900), AppConstants.discountTier4Rate);
+      expect(getDiscountRate(4, 1000), AppConstants.discountTier4Rate2);
+       expect(getDiscountRate(10, 8000), AppConstants.discountTier4Rate2);
     });
 
     test('#4. calculateDiscountAmount should compute discount correctly', () {
@@ -71,7 +73,7 @@ void main() {
         Product(AppConstants.defaultSmartphoneId, AppConstants.defaultSmartphoneName, AppConstants.defaultSmartphonePrice),
       ];
       final subtotal = calculateSubtotal(cart);
-      final discountRate = getDiscountRate(cart.length);
+      final discountRate = getDiscountRate(cart.length, subtotal);
       final discountAmount = calculateDiscountAmount(subtotal, discountRate);
       final finalTotal = calculateFinalTotal(subtotal, discountAmount);
 
@@ -88,12 +90,12 @@ void main() {
         Product(AppConstants.defaultMouseId, AppConstants.defaultMouseName, AppConstants.defaultMousePrice),
       ];
       final subtotal = calculateSubtotal(catalog);
-      final discountRate = getDiscountRate(catalog.length);
+      final discountRate = getDiscountRate(catalog.length, subtotal);
       final discountAmount = calculateDiscountAmount(subtotal, discountRate);
       final finalTotal = calculateFinalTotal(subtotal, discountAmount);
 
       expect(subtotal, closeTo(1614.39, 0.01));
-      expect(discountRate, AppConstants.discountTier4Rate);
+      expect(discountRate, AppConstants.discountTier4Rate2);
       expect(finalTotal, closeTo(1291.51, 0.01));
     });
 
@@ -102,7 +104,7 @@ void main() {
         Product(AppConstants.defaultLaptopId, AppConstants.defaultLaptopName, AppConstants.defaultLaptopPrice),
       ];
       final subtotal = calculateSubtotal(cart);
-      final discountRate = getDiscountRate(cart.length);
+      final discountRate = getDiscountRate(cart.length, subtotal);
       final discountAmount = calculateDiscountAmount(subtotal, discountRate);
       final finalTotal = calculateFinalTotal(subtotal, discountAmount);
 
